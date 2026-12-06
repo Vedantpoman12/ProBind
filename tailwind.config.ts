@@ -14,13 +14,15 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
+        raised: "hsl(var(--raised))",
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -49,13 +51,6 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-        },
-        chat: {
-          user: "hsl(var(--chat-user))",
-          "user-foreground": "hsl(var(--chat-user-foreground))",
-          ai: "hsl(var(--chat-ai))",
-          "ai-foreground": "hsl(var(--chat-ai-foreground))",
-          "ai-border": "hsl(var(--chat-ai-border))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

@@ -1,63 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Ink ramp: instrument readouts at a night bench. One teal accent for the result that matters. */
 @layer base {
   :root {
-    --background: 220 20% 6%;
-    --foreground: 210 20% 95%;
+    --background: 228 29% 6%;        /* #0b0d14 */
+    --foreground: 223 26% 95%;       /* #eef0f5 primary text */
 
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 95%;
+    --card: 223 24% 9%;              /* #11141c */
+    --card-foreground: 223 26% 95%;
+    --raised: 222 21% 13%;           /* #1a1e28 */
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 223 24% 9%;
+    --popover-foreground: 223 26% 95%;
 
-    --primary: 175 80% 50%;
-    --primary-foreground: 220 20% 6%;
+    --primary: 172 50% 45%;          /* teal accent, dark text on it */
+    --primary-foreground: 228 29% 6%;
 
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 222 21% 13%;
+    --secondary-foreground: 223 12% 68%;  /* #a3a9b8 secondary text */
 
-    --muted: 220 15% 18%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 222 21% 13%;
+    --muted-foreground: 223 11% 53%;      /* #7a8296 muted text */
 
-    --accent: 175 70% 40%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 222 21% 13%;
+    --accent-foreground: 223 26% 95%;
 
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 223 26% 95%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 15%;
-    --ring: 175 80% 50%;
+    --border: 223 26% 95% / 0.08;    /* hairline */
+    --input: 223 26% 95% / 0.08;
+    --ring: 172 50% 45%;
 
     --radius: 0.75rem;
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(175 80% 50%) 0%, hsl(200 80% 50%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(175 80% 50% / 0.15) 0%, transparent 70%);
-    --gradient-dark: linear-gradient(180deg, hsl(220 20% 8%) 0%, hsl(220 20% 4%) 100%);
-
-    /* Shadows */
-    --shadow-glow: 0 0 60px hsl(175 80% 50% / 0.2);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
-
-    --sidebar-background: 220 20% 6%;
-    --sidebar-foreground: 210 20% 95%;
-    --sidebar-primary: 175 80% 50%;
-    --sidebar-primary-foreground: 220 20% 6%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 175 80% 50%;
-  }
-
-  .dark {
-    --background: 220 20% 6%;
-    --foreground: 210 20% 95%;
   }
 }
 
@@ -68,48 +47,28 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
-    background-image: linear-gradient(to bottom, rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 0.8)), url('/images/OIP.webp');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
   }
 }
 
 @layer utilities {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
-  }
-
-  .glow-effect {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .glass {
-    @apply bg-card/80 backdrop-blur-xl border border-border/50;
-  }
-
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+    scrollbar-color: hsl(var(--foreground) / 0.12) transparent;
   }
 
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
+  /* Live: the assistant is writing */
+  .typing-dot {
+    animation: typing 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; }
+    30% { opacity: 1; }
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary) / 0.3);
-    border-radius: 10px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary) / 0.5);
+  @media (prefers-reduced-motion: reduce) {
+    .typing-dot { animation: none; opacity: 0.6; }
   }
 }

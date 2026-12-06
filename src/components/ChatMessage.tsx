@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Bot, User } from "lucide-react";
 
 interface ChatMessageProps {
   content: string;
@@ -12,58 +11,40 @@ interface ChatMessageProps {
 const ChatMessage = ({ content, role, isTyping, imageUrl, imageAlt }: ChatMessageProps) => {
   const isUser = role === "user";
 
-  return (
-    <div
-      className={cn(
-        "flex gap-3 animate-message-in",
-        isUser ? "flex-row-reverse" : "flex-row"
-      )}
-    >
-      <div
-        className={cn(
-          "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
-          isUser
-            ? "bg-primary/20 text-primary"
-            : "bg-chat-ai-border text-chat-ai-foreground"
-        )}
-      >
-        {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+  if (isUser) {
+    return (
+      <div className="flex justify-end animate-in fade-in slide-in-from-bottom-1 duration-300">
+        <p className="max-w-[80%] whitespace-pre-wrap rounded-xl bg-raised px-4 py-2.5 text-[15px] leading-6 text-foreground">
+          {content}
+        </p>
       </div>
+    );
+  }
 
-      <div
-        className={cn(
-          "max-w-[75%] rounded-2xl px-4 py-3",
-          isUser
-            ? "bg-chat-user text-chat-user-foreground rounded-tr-md"
-            : "bg-chat-ai border border-chat-ai-border text-chat-ai-foreground rounded-tl-md"
-        )}
-      >
-        {isTyping ? (
-          <div className="flex gap-1 py-1">
-            <span className="w-2 h-2 bg-current rounded-full typing-dot opacity-60" />
-            <span className="w-2 h-2 bg-current rounded-full typing-dot opacity-60" />
-            <span className="w-2 h-2 bg-current rounded-full typing-dot opacity-60" />
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3">
-            {imageUrl && (
-              <a
-                href={imageUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block cursor-pointer transition-transform hover:scale-[1.02]"
-              >
-                <img
-                  src={imageUrl}
-                  alt={imageAlt || "Attachment"}
-                  className="rounded-md max-w-full h-auto object-cover border border-border/50 shadow-sm"
-                />
-              </a>
-            )}
-            <p className="text-sm leading-relaxed whitespace-pre-wrap">{content}</p>
-          </div>
-        )}
-      </div>
+  return (
+    <div className="flex flex-col gap-2 animate-in fade-in slide-in-from-bottom-1 duration-300">
+      <span className="font-mono text-xs text-muted-foreground">ProBind</span>
+      {isTyping ? (
+        <div className="flex h-6 items-center gap-1" aria-label="Writing an answer">
+          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground typing-dot" />
+          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground typing-dot" />
+          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground typing-dot" />
+        </div>
+      ) : (
+        <div className="flex max-w-full flex-col gap-3">
+          {imageUrl && (
+            <a
+              href={imageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block overflow-hidden rounded-xl border border-border bg-white transition-colors duration-150 hover:border-ring/60"
+            >
+              <img src={imageUrl} alt={imageAlt || "Chart"} className="h-auto max-w-full" />
+            </a>
+          )}
+          <p className={cn("whitespace-pre-wrap text-[15px] leading-6 text-secondary-foreground")}>{content}</p>
+        </div>
+      )}
     </div>
   );
 };

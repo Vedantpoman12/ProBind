@@ -1,18 +1,18 @@
 import { Dna } from "lucide-react";
+import { studyData } from "@/data/study";
 
 const Header = () => {
+  const { total, features } = studyData.dataset;
+
   return (
-    <header className="glass border-b border-border/50 px-6 py-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center glow-effect">
-            <Dna className="w-6 h-6 text-primary" />
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-foreground">Protein Binding Analysis</h1>
-          </div>
-        </div>
+    <header className="flex h-14 flex-none items-center justify-between border-b border-border px-6">
+      <div className="flex items-center gap-2.5">
+        <Dna className="h-[18px] w-[18px] text-primary" strokeWidth={1.5} aria-hidden="true" />
+        <h1 className="text-base font-medium text-foreground">Protein Binding Analysis</h1>
       </div>
+      <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">
+        {total.toLocaleString("en-US")} pairs · {features} features · 5 models
+      </span>
     </header>
   );
 };
